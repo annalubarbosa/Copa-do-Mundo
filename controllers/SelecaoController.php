@@ -6,81 +6,94 @@ class SelecaoController {
     private $db;
     private $selecao;
 
-    //Conexão com banco de dados
-    public function __construct(){
+    public function __construct() {
         $database = new Database();
         $this->db = $database->getConnection();
+        $this->selecao = new Selecao($this->db);  
     }
-    public function index() {
-        //pede lista de dados ao Model
-        $alunos = $this->estudante->buscarTodos();
 
-        require_once './View/lista.php';
+    public function index() {
+        $dados = $this->selecao->buscarSelecoes();
+
+        require_once './views/lista.php';  
     }
-    
-    public function buscarSelecoes($dados){
-        if($_SERVER['REQUEST_METHOD'] == 'POST') {
+
+    public function salvar() {  
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $dados = [
-                'nome'  => htmlspecialchars(trim($_POST['nome']), ENT_QUOTES, 'UTF-8'),
-                'grupo'  => htmlspecialchars(trim($_POST['email']), ENT_QUOTES, 'UTF-8'),
-                'titulos'  => htmlspecialchars(trim($_POST['matricula']), ENT_QUOTES, 'UTF-8'),
-                'criado_em' => htmlspecialchars(trim($_POST['matricula']), ENT_QUOTES, 'UTF-8')
+                'nome' => htmlspecialchars(trim($_POST['nome']), ENT_QUOTES, 'UTF-8'),
+                'grupo' => htmlspecialchars(trim($_POST['grupo']), ENT_QUOTES, 'UTF-8'),  // ← Corrigido 'email' → 'grupo'
+                'titulos' => htmlspecialchars(trim($_POST['titulos']), ENT_QUOTES, 'UTF-8'),
+                'criado_em' => date('Y-m-d H:i:s')  // ← Auto-gerado, não de POST
             ];
-            //VALIDAR PARA NENHUM CAMPO VAZIO CHEGUE NO BANCO de DADOS
-            if (empty($dados['nome']) || empty($dados['grupo']) || empty($dados['titulos']) || empty($dados['criado_em'])){
+
+            if (empty($dados['nome']) || empty($dados['grupo']) || empty($dados['titulos'])) {
                 header("Location: index.php?status=erro&msg=Preencha todos os campos!");
                 exit;
-         
             }
 
-            //Chamar o Model para salvar dados limpos
-            if ($this->selecao->salvar($dados)){
-                //Redireciona o status de sucesso
+            if ($this->selecao->salvar($dados)) {
                 header("Location: index.php?status=sucesso");
-                exit;
-
             } else {
                 header("Location: index.php?status=erro&msg=Erro ao salvar");
-                exit;
             }
+            exit;
         }
     }
 
-    public function criarFormulario(){
+    public function criarFormulario() {
         require_once './views/create.php';
     }
 
-    public function editar($id){
+    public function editar($id) {
+        if ($id <= 0) {
+            header("Location: index.php?status=erro&msg=ID inválido");
+            exit;
+        }
         $time = $this->selecao->buscarSelecoesPorId($id);
         if ($time) {
             require_once './views/editar.php';
         } else {
-            header("Location: index.php?status=erro&msg=Aluno não encontrado");
+            header("Location: index.php?status=erro&msg=Seleção não encontrada");
+            exit;
         }
     }
 
     public function atualizarDados() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $dados = [
-                'id'    => (int)$_POST['id'],
-                'nome'  => htmlspecialchars(trim($_POST['nome']), ENT_QUOTES, 'UTF-8'),
-                'grupo'  => htmlspecialchars(trim($_POST['grupo']), ENT_QUOTES, 'UTF-8'),
-                'titulos'  => htmlspecialchars(trim($_POST['titulos']), ENT_QUOTES, 'UTF-8'),
+                'id' => (int)$_POST['id'],
+                'nome' => htmlspecialchars(trim($_POST['nome']), ENT_QUOTES, 'UTF-8'),
+                'grupo' => htmlspecialchars(trim($_POST['grupo']), ENT_QUOTES, 'UTF-8'),
+                'titulos' => htmlspecialchars(trim($_POST['titulos']), ENT_QUOTES, 'UTF-8'),
                 'criado_em' => htmlspecialchars(trim($_POST['criado_em']), ENT_QUOTES, 'UTF-8')
             ];
 
-            if($this->selecao->atualizarDados($dados)){
-                header("Location: index.php?status=sucesso&msg=Atualizado!");
+            if (empty($dados['nome']) || empty($dados['grupo'])) {  // ← Validação adicionada
+                header("Location: index.php?status=erro&msg=Preencha os campos obrigatórios");
+                exit;
             }
+
+            if ($this->selecao->atualizarDados($dados)) {
+                header("Location: index.php?status=sucesso&msg=Atualizado!");
+            } else {
+                header("Location: index.php?status=erro&msg=Erro ao atualizar");
+            }
+            exit;
         }
     }
 
     public function deletar($id) {
-        if ($this->estudante-> deletar($id)){
-            header("Location: index.php?status=sucesso&msg=Excluído!");
+        if ($id <= 0) {
+            header("Location: index.php?status=erro&msg=ID inválido");
+            exit;
         }
+        if ($this->selecao->deletar($id)) {  // ← Corrigido 'estudante' → 'selecao'
+            header("Location: index.php?status=sucesso&msg=Excluído!");
+        } else {
+            header("Location: index.php?status=erro&msg=Erro ao excluir");
+        }
+        exit;
     }
-
-
 }
 ?>

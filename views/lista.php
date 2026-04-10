@@ -16,6 +16,17 @@
                 <th>Títulos Mundiais</th>
             </tr>
         </thead> 
+        <tbody>
+            <?php foreach($dados as $dado) : ?>
+                <tr>
+                    <td><?= htmlspecialchars($dado['nome']) ?> </td>
+                    <td><?= htmlspecialchars($dado['grupo']) ?> </td>
+                    <td><?= htmlspecialchars($dado['titulos']) ?> </td>
+                    <td><?= htmlspecialchars($dado['criado_em']) ?> </td>
+
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
 
     </table>
     
