@@ -1,29 +1,39 @@
-<?php 
-//roteamento para a web
- require_once './controllers/SelecaoController.php';
- require_once './config/Database.php';
- require_once './models/Selecao.php';
+<?php
+require_once 'Selecao/controllers/SelecaoController.php';
+require_once 'Selecao/controllers/JogadorController.php'; // Novo controller
+require_once 'Selecao/config/Database.php';
+require_once 'Selecao/models/Selecao.php';
 
+ini_set('upload_max_filesize', '5M');
+ini_set('post_max_size', '10M');
+ini_set('max_execution_time', 300);
 
- $app = new SelecaoController();
-//Aqu fez um requerimento de todos os dados do arquivo SelecaoController, 
-//que serão representados pela variável $app
+// 1. Defina as variáveis de controle LOGO NO INÍCIO
+$action = $_GET['action'] ?? 'index'; 
+$id = $_GET['id'] ?? null;
 
- $action = $_GET['action'] ?? '';
- $id = $_GET['id'] ?? null;
+$app = new SelecaoController();
+$jogadorApp = new JogadorController(); // Instância para jogadores
 
- if($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if($action === 'atualizar'){
-        $app->atualizarDados();
-
-    } else {
-        $app-> salvar();
+// 2. Lógica de Roteamento
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    // Verificamos qual ação de salvamento disparar
+    switch ($action) {
+        case 'atualizar':
+            $app->atualizarDados();
+            break;
+        case 'salvar_jogador':
+            $jogadorApp->salvar_jogador();
+            break;
+        default:
+            $app->salvar();
+            break;
     }
- } else {
-
+} else {
+    // Ações via GET (navegação)
     switch ($action) {
         case 'novo':
-            require_once './views/lista.php'; //mostrar a lista
+            $app->novo();
             break;
         case 'editar':
             $app->editar($id);
@@ -31,9 +41,12 @@
         case 'deletar':
             $app->deletar($id);
             break;
+        case 'gerenciar_jogadores': // A nova aba/página
+            $jogadorApp->novo($id);
+            break;
+        case 'index':
         default:
-            $app->index();
+            $app->index();  
             break;
     }
- }
-?>
+}

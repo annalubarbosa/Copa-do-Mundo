@@ -4,15 +4,18 @@ class Selecao {
     private $table = "selecoes";
 
     public function __construct($db){
-        $this ->conn = $db;
+        $this->conn = $db;
     }
 
     //Create
-    public function criarSelecao(){ //create: adicionar e salvar novas seleções
-        $query = "INSERT INTO " . $this->table. "(nome, grupo, titulos, criado_em) VALUES (:nome, :grupo, :titulos, :criado_em)";
+    public function salvar($dados){ //create: adicionar e salvar novas seleções
+        $query = "INSERT INTO " . $this->table. "(bandeira, nome, grupo, titulos, criado_em) VALUES (:bandeira, :nome, :grupo, :titulos, :criado_em)";
         $stmt = $this->conn->prepare($query);
 
         //Blindar SQL
+        $stmt->debugDumpParams();
+
+        $stmt->bindParam(':bandeira', $dados['bandeira']);
         $stmt -> bindParam(':nome', $dados['nome']);
         $stmt -> bindParam(':grupo', $dados['grupo']);
         $stmt -> bindParam(':titulos', $dados['titulos']);
@@ -24,7 +27,7 @@ class Selecao {
 
     //Read
     public function buscarSelecoes(){ //read: ler e buscar todas as seleções disponíveis
-        $query = "SELECT * FROM " . $this->table. " ORDER BY nome ASC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY id ASC";
         $stmt = $this->conn->prepare($query); //prepara a consulta SQL
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -32,17 +35,23 @@ class Selecao {
     }
 
     //Read
-    public function buscarSelecoesPorId(){ //read: buscar uma única seleção pelo ID 
-        $query = "SELECT * FROM " . $this->table. "WHERE id= ? LIMIT 0,1";
-        $stmt = $this->conn->prepare($query); 
-        $stmt->bindParam(1, $id);
-        $stmt-> execute();
-        return $stmt->fetch(PDO::FETCH_ASSOC);
-
-    }
+    public function buscarSelecoesPorId($id) {
+        if (empty($id) || !is_numeric($id)) return false;
+        
+        // HARDCODE para teste (elimina concatenação)
+        $query = "SELECT * FROM selecoes WHERE id = ? LIMIT 1";
+        
+        $stmt = $this->conn->prepare($query);
+        $stmt->bindValue(1, (int)$id, PDO::PARAM_INT);
+        
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: false;
+    
+    
+}
     //Update
-    public function atualizarDados(){
-        $query = "UPDATE " . $this->table. "
+    public function atualizarDados($dados){
+        $query = "UPDATE " . $this->table . "
             SET nome =:nome, grupo =:grupo, titulos =:titulos, criado_em =:criado_em
             WHERE id = :id";
         
@@ -55,6 +64,7 @@ class Selecao {
         $stmt -> bindParam(':id', $dados['id']);
         return $stmt->execute();
     }
+
 
     public function deletar($id){
         $query = "DELETE FROM " . $this->table . " WHERE id= ?";
