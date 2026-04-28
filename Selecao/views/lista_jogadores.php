@@ -14,37 +14,41 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-        <h1>Seleções Registradas 2026</h1>
-   
+        <h1>Jogadores Registrados 2026</h1>
+
+        <p>
+            
+            <a href="index.php">Ir para a lista </a>
+            <a href="index.php?action=criar_jogadores"class="btn btn-danger" enctype="multipart/form-data">Adicionar Jogador</a>
+
+        </p>   
+
     <div class="tabela">
         <table border="1">
                 <thead>
                     <tr>
+                        <th>Seleçao</th>
                         <th>Nome</th>
                         <th>Posição em Campo</th>
                         <th>Número da Camisa</th>
-                        <th>Ações</th>
                     </tr>
                 </thead> 
                 <tbody>
                     <?php foreach($jogadores as $jogador) : ?>
                         <tr>
+                            <td><?= htmlspecialchars($jogador['selecao_nome']) ?></td>
                             <td><?= htmlspecialchars($jogador['nome']) ?> </td>
                             <td><?= htmlspecialchars($jogador['posicao']) ?> </td>
                             <td><?= $jogador['numero_da_camisa'] ?> </td>
                             
-
-                            <td>
-                                <a href="index.php?action=gerenciar_jogadores&id=<?php echo $jogador['id']; ?>" class="btn btn-sm btn-success">Adicionar Jogador</a>
-                                
-                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
         </table>
 
     </div>
-   
+
+    
     
 </body>
 </html>

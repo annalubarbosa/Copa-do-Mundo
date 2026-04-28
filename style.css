@@ -106,6 +106,7 @@ th {
   
   input[type="text"],
   input[type="number"],
+  input[type="file"],
   input[type="datetime-local"] {
     width: 100%;
     padding: 12px 16px;

@@ -38,11 +38,11 @@
 
         <button type="submit">Salvar Time da Seleção </button>
         <a href="index.php">Ir para a lista </a>
+        
 
 
     </form>
 
-    <script src="main.js"></script>
 
 </body>
 </html>

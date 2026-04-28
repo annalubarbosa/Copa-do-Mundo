@@ -57,7 +57,7 @@
                                 <a href="index.php?action=deletar&id=<?= $time['id'] ?>" 
                                 class="btn btn-danger" 
                                 onclick="return confirm('Excluir <?= htmlspecialchars($time['nome']) ?>?')">Deletar</a>
-                                <a href="index.php?action=salvar_jogador&id=<?php echo $time['id']; ?>" class="btn btn-sm btn-success">Ver Elenco</a>
+                                <a href="index.php?action=jogadores&id=<?php echo $time['id']; ?>" class="btn btn-sm btn-success">Ver Elenco</a>
                                 
                             </td>
                         </tr>

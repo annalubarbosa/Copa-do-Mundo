@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Cadastrar Jogador - Copa 2026</h2>
+    <h1>Cadastrar Jogador - Copa 2026</h1>
         <form method="POST" action="index.php?action=salvar_jogador" enctype="multipart/form-data">
             <p>
                 <label>Nome do Jogador:</label>
@@ -32,13 +32,29 @@
                         <option value="Centroavante">Centroavante</option>
                     </select>
             </p>
+
+            <p>
+                <label>Seleção:</label>
+                <select name="selecao_id" required>
+                    <option value="">Selecione</option>
+                    <?php foreach ($listaSelecoes as $selecao): ?>
+                        <option value="<?= $selecao['id'] ?>">
+                            <?= htmlspecialchars($selecao['nome']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </p>
+
+           
     
-        <button type="submit" class="btn btn-primary w-100">Registrar Jogador</button>
-        <a href="index.php" class="btn btn-secondary w-100 mt-2">Voltar</a>
+            <button type="submit" class="btn btn-primary w-100">Registrar Jogador</button>
+            <a href="index.php?action=jogadores">Voltar</a>
 
-    </form>
+        </form>
 
-    <script src="main.js"></script>
+
+
+<script src="main.js"></script>
 
 </body>
 </html>

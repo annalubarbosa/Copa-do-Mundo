@@ -73,5 +73,31 @@ class Selecao {
         return $stmt->execute();
 
     }
+
+    public function dashboardResumo() {
+        $sql = "SELECT 
+                    COUNT(*) as total_selecoes,
+                    SUM(titulos) as total_titulos
+                FROM selecoes";
+    
+        return $this->conn->query($sql)->fetch(PDO::FETCH_ASSOC);
+    }
+    
+    public function titulosPorGrupo() {
+        $sql = "SELECT grupo, SUM(titulos) as total
+                FROM selecoes
+                GROUP BY grupo
+                ORDER BY grupo";
+    
+        return $this->conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
+    public function filtrarPorGrupo($grupo) {
+        $sql = "SELECT * FROM selecoes WHERE grupo = :grupo";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bindParam(':grupo', $grupo);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
 ?>

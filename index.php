@@ -41,7 +41,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         case 'deletar':
             $app->deletar($id);
             break;
-        case 'gerenciar_jogadores': // A nova aba/página
+        case 'jogadores': // Rota para listar todos os jogadores
+            $jogadorApp->index();
+            break;
+        case 'criar_jogadores': // Rota para o formulário de novo jogador
             $jogadorApp->novo($id);
             break;
         case 'index':
