@@ -1,6 +1,7 @@
 <?php
 require_once 'Selecao/controllers/SelecaoController.php';
-require_once 'Selecao/controllers/JogadorController.php'; // Novo controller
+require_once 'Selecao/controllers/JogadorController.php';
+require_once 'Selecao/controllers/DashboardController.php'; // Novo controller
 require_once 'Selecao/config/Database.php';
 require_once 'Selecao/models/Selecao.php';
 
@@ -13,7 +14,8 @@ $action = $_GET['action'] ?? 'index';
 $id = $_GET['id'] ?? null;
 
 $app = new SelecaoController();
-$jogadorApp = new JogadorController(); // Instância para jogadores
+$jogadorApp = new JogadorController();
+$dashboardApp = new DashboardController();
 
 // 2. Lógica de Roteamento
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -32,6 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 } else {
     // Ações via GET (navegação)
     switch ($action) {
+
+        case 'dashboard':
+            $dashboardApp->index();
         case 'novo':
             $app->novo();
             break;

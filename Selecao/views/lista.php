@@ -18,6 +18,7 @@
    
     <p> 
         <a href="index.php?action=novo"> + Cadastrar Nova Seleção de Futebol</a>
+        <a href="index.php?action=dashboard"> Ver Dashboard</a>
     </p>
     <div class="tabela">
         <table border="1">

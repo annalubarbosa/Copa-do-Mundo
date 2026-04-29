@@ -25,9 +25,11 @@ class Jogador {
         $query = "SELECT j.*, s.nome as selecao_nome 
                   FROM " . $this->table . " j 
                   LEFT JOIN selecoes s ON j.selecao_id = s.id 
+                  WHERE j.selecao_id = :selecao_id
                   ORDER BY j.nome ASC";
     
         $stmt = $this->conn->prepare($query);
+        $stmt->bindParam(':selecao_id', $selecao_id);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

@@ -27,7 +27,7 @@
         <table border="1">
                 <thead>
                     <tr>
-                        <th>Seleçao</th>
+                        <th>Seleção</th>
                         <th>Nome</th>
                         <th>Posição em Campo</th>
                         <th>Número da Camisa</th>

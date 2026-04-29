@@ -13,8 +13,8 @@ class JogadorController {  // ← Corrigido: era SelecaoController
     }
 
     public function index() {
-        $jogadores = $this->jogador->buscarJogadores();  // ← Corrigido
-        require_once 'Selecao/views/lista_jogadores.php';  // Ajuste path se necessário
+        $jogadores = $this->jogador->buscarJogadores(); 
+        require_once 'Selecao/views/lista_jogadores.php';
     }
 
     public function salvar_jogador() {  // ← Nome padronizado

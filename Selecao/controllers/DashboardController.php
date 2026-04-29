@@ -17,10 +17,15 @@ class DashboardController {
         $selecaoPorGrupo = $this->selecao->titulosPorGrupo();
 
         $grupoFiltro = $_GET['grupo'] ?? null;
-        $selecoes = $grupoFiltro 
-            ? $this->selecao->filtrarPorGrupo($grupoFiltro)
-            : [];
 
+        if ($grupoFiltro) {
+            $selecoes = $this->selecao->filtrarPorGrupo($grupoFiltro);
+        } else {
+            // Carrega TODAS as seleções quando não há filtro
+            $selecoes = $this->selecao->buscarSelecoes();
+        }
+
+        // Passa TODAS as variáveis necessárias
         require 'Selecao/views/dashboard.php';
     }
 }
