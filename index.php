@@ -37,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         case 'dashboard':
             $dashboardApp->index();
+            break;
         case 'novo':
             $app->novo();
             break;

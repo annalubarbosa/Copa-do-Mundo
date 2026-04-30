@@ -50,33 +50,33 @@
             </div>
 
             <?php if (!empty($selecoes)): ?>
-            <h3>Seleções do Grupo <?= htmlspecialchars($grupoFiltro) ?></h3>
-            <table class="titulos_por_grupo">
+                <h3>Seleções do Grupo <?= htmlspecialchars($grupoFiltro) ?></h3>
+                <table class="titulos_por_grupo">
 
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Grupo</th>
-                        <th>Títulos</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($selecoes as $s): ?>
-                    <tr>
-                        <td><?= htmlspecialchars($s['nome']) ?></td>
-                        <td><strong><?= $s['grupo'] ?></strong></td>
-                        <td><?= $s['titulos'] ?></td>
-                        <td>
-                            <a href="index.php?action=editar&id=<?= $s['id'] ?>" class="btn">Editar</a>
-                            <a href="index.php?action=jogadores&id=<?= $s['id'] ?>" class="btn">Elenco</a>
-                        </td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Grupo</th>
+                            <th>Títulos</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($selecoes as $s): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($s['nome']) ?></td>
+                                <td><strong><?= $s['grupo'] ?></strong></td>
+                                <td><?= $s['titulos'] ?></td>
+                                <td>
+                                    <a href="index.php?action=editar&id=<?= $s['id'] ?>" class="btn">Editar</a>
+                                    <a href="index.php?action=jogadores&id=<?= $s['id'] ?>" class="btn">Elenco</a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                 </table>
             <?php else: ?>
-            <p><em>Selecione um grupo acima para ver as seleções.</em></p>
+                <p><em>Selecione um grupo acima para ver as seleções.</em></p>
             <?php endif; ?>
 
             <a href="index.php" class="back-link">← Voltar para Seleções</a>

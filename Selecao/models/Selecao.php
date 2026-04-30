@@ -27,7 +27,7 @@ class Selecao {
 
     //Read
     public function buscarSelecoes(){ //read: ler e buscar todas as seleções disponíveis
-        $query = "SELECT * FROM " . $this->table . " ORDER BY grupo, id ASC";
+        $query = "SELECT * FROM " . $this->table . " ORDER BY id, grupo ASC";
         $stmt = $this->conn->prepare($query); //prepara a consulta SQL
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

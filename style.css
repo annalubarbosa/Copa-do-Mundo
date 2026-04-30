@@ -8,15 +8,11 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding-bottom: 50px; 
     
 
 }
 
-th, td { border: none; border-collapse: collapse; text-align: center; background: none}
-
-th {
-    background: #3a86ff;
-}
 .btn { padding: 8px 12px; background: #007bff; color: white; border-radius: 4px; }
 
 
@@ -235,18 +231,24 @@ table {
 
 /* Cabeçalho */
 th {
-  background: #1a5fd1;
-  color: white;
+  background: #ade8f4;
   padding: 12px;
+  border: none;
+  border-collapse: collapse;
+  text-align: center;
   font-weight: 600;
 }
 
 /* Linhas */
 td {
+  border: none;
+  border-collapse: collapse;
+  text-align: center;
   padding: 12px;
   background: #ffffff;
   color: #1a1a1a;
 }
+
 
 /* Zebra */
 tr:nth-child(even) td {
@@ -319,3 +321,18 @@ tr:hover td {
 h2{
   color: white;
 }
+
+.back-link{
+  margin: 30px;
+}
+
+footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: #ade8f4;
+  text-align: center;
+  padding: 10px 0;
+}
+

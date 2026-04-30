@@ -13,6 +13,7 @@ class JogadorController {  // ← Corrigido: era SelecaoController
     }
 
     public function index() {
+        $selecao_id = $_GET['id'] ?? null;
         $jogadores = $this->jogador->buscarJogadores(); 
         require_once 'Selecao/views/lista_jogadores.php';
     }

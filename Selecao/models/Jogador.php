@@ -19,17 +19,24 @@ class Jogador {
     }
 
     // READ ALL
-    public function buscarJogadores() {
-        // 1. No SELECT, usamos j.nome para pegar o nome do jogador
-        // 2. Usamos j.* para pegar todos os campos do jogador e s.nome para o nome da seleção
+    public function buscarJogadores($selecao_id = null) {
         $query = "SELECT j.*, s.nome as selecao_nome 
                   FROM " . $this->table . " j 
-                  LEFT JOIN selecoes s ON j.selecao_id = s.id 
-                  WHERE j.selecao_id = :selecao_id
-                  ORDER BY j.nome ASC";
+                  LEFT JOIN selecoes s ON j.selecao_id = s.id";
+        
+        // Se passar um ID, filtra por seleção. Se não, traz tudo.
+        if ($selecao_id) {
+            $query .= " WHERE j.selecao_id = :selecao_id";
+        }
+        
+        $query .= " ORDER BY j.nome ASC";
     
         $stmt = $this->conn->prepare($query);
-        $stmt->bindParam(':selecao_id', $selecao_id);
+        
+        if ($selecao_id) {
+            $stmt->bindParam(':selecao_id', $selecao_id, PDO::PARAM_INT);
+        }
+        
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

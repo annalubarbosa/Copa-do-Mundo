@@ -48,6 +48,11 @@
 
     </div>
 
+    <footer>
+        <p>&copy; Firjan Senai Resende 2026 - Anna Luiza Barbosa</p>
+    </footer>
+
+
     
     
 </body>
